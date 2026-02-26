@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+    image: bash-container
+    container_name: docker-bash-app
+
+    environment:
+      ENV: dev
+
+    volumes:
+      - ./logs:/app/logs
+
+    tty: true
+    stdin_open: true
+
+
+

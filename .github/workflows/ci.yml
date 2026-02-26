@@ -1,0 +1,41 @@
+name: Docker CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build -t docker-bash-app .
+
+      - name: Run container (dev mode)
+        run: |
+          docker run -d \
+            --name test-container \
+            -e ENV=dev \
+            docker-bash-app
+
+      - name: Wait for app startup
+        run: sleep 5
+
+      - name: Show container logs
+        run: |
+          docker logs test-container
+
+      - name: Stop container gracefully
+        run: |
+          docker stop test-container
+
+      - name: Cleanup
+        run: |
+          docker rm test-container
